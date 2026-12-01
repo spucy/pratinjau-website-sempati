@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEMPATI | Sistem Manajemen Arsip Terintegrasi</title>
+    <link rel="icon" href="assets/logo-sempati-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --navy-primary: #04396C;
+            --navy-dark: #0B4A8B;
+            --blue-accent: #00A8E8;
+            --blue-light: #0EA5E9;
+            --gold: #D9A738;
+            --gold-light: #F59E0B;
+            --bg-clean: #F4F8FB;
+            --border: #E2E8F0;
+        }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-clean);
+            color: var(--navy-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+        }
+        .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+        .bento-card { background: white; border: 1px solid var(--border); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 20px; overflow: hidden; }
+        .bento-card:hover { transform: translateY(-4px); border-color: var(--blue-accent); box-shadow: 0 10px 25px -5px rgba(0, 168, 232, 0.1); }
+        .gold-dot { position: relative; }
+        .gold-dot::after { content: ''; position: absolute; top: -4px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+        .slide-section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .mockup-frame { border: 8px solid #1e293b; border-radius: 12px; background: #1e293b; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 4s ease-in-out infinite;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .animate-float-slow:hover {
+            animation-play-state: paused;
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 25px 35px -10px rgba(4, 57, 108, 0.25);
+        }
+    </style>
+</head>
+<body class="selection:bg-blue-100 selection:text-blue-900">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center">
+                <img src="assets/logo-sempati-icon.png" alt="SEMPATI Icon" class="w-20 h-20 object-contain bg-transparent">
+            </div>
+            <div class="hidden lg:flex items-center gap-8 font-medium text-sm">
+                <a href="#filosofi" class="hover:text-[var(--blue-accent)] transition-colors">Filosofi</a>
+                <a href="#manfaat" class="hover:text-[var(--blue-accent)] transition-colors">Manfaat</a>
+                <a href="#menu" class="hover:text-[var(--blue-accent)] transition-colors">Menu</a>
+            </div>
+            <button class="lg:hidden text-[var(--navy-primary)]" aria-label="Toggle menu"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="slide-section relative overflow-hidden pt-20">
+        <div class="absolute inset-0 -z-10 opacity-30">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 100 C 20 0 50 0 100 100 Z" fill="url(#grad1)"></path>
+                <defs><linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:var(--blue-light);stop-opacity:0.2" /><stop offset="100%" style="stop-color:transparent" /></linearGradient></defs>
+            </svg>
+        </div>
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div class="text-left space-y-8 animate-fade-in">
+                <img src="assets/logo-transparant.png" alt="SEMPATI Logo" class="h-24 lg:h-32 mb-4 object-contain bg-transparent">
+                <h1 class="text-5xl lg:text-7xl font-extrabold leading-tight tracking-tight text-[var(--navy-primary)]">Digitalisasi Arsip <br><span class="text-[var(--blue-accent)]">Masa Depan.</span></h1>
+                <p class="text-xl text-slate-600 leading-relaxed max-w-xl font-normal">Platform tata kelola arsip modern, terintegrasi, dan berkelanjutan berbasis Jadwal Retensi Arsip (JRA) untuk efisiensi ekosistem organisasi.</p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-[var(--border)] flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-[var(--blue-accent)] font-bold">10</div>
+                        <span class="font-semibold text-sm">Menu Terintegrasi</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-[var(--border)] flex items-center gap-3">
+                        <div class="w-10 h-10 bg-amber-50 rounded-xl flex items-center justify-center text-[var(--gold)] font-bold">JRA</div>
+                        <span class="font-semibold text-sm">Otomatisasi Retensi</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="mockup-frame">
+                    <img src="assets/02-dashboard.png" alt="Dashboard Preview" class="w-full rounded-md shadow-2xl">
+                </div>
+                <!-- Modern Floating Badge: SISTEM JRA AKTIF (Animated) -->
+                <div class="absolute -bottom-6 -right-6 md:bottom-4 md:-right-6 bg-white/95 backdrop-blur-md border border-slate-200/80 p-4 rounded-2xl shadow-xl flex items-center gap-3.5 z-20 animate-float-slow">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#04396C] to-[#0B4A8B] text-[#D9A738] flex items-center justify-center shrink-0 shadow-md shadow-navy-900/20">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block w-2 h-2 rounded-full bg-[#00A8E8]"></span>
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-[#04396C]">Sistem JRA Aktif</p>
+                        </div>
+                        <p class="text-xs font-medium text-slate-500 mt-0.5">Retensi Otomatis & Terukur</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filosofi -->
+    <section id="filosofi" class="slide-section bg-white">
+        <div class="container mx-auto px-6 py-24">
+            <div class="grid lg:grid-cols-2 gap-20 items-center mb-24">
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-blue-50 scale-110 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <img src="assets/logo-sempati-full.png" alt="Sempati Identity" class="relative w-full drop-shadow-2xl">
+                </div>
+                <div class="space-y-6">
+                    <div class="inline-block px-4 py-1.5 bg-blue-50 text-[var(--blue-accent)] text-xs font-bold rounded-full uppercase tracking-widest">Identitas Visual</div>
+                    <h2 class="text-4xl lg:text-5xl font-extrabold leading-tight">Filosofi Garuda Sempati</h2>
+                    <blockquote class="text-xl italic text-slate-600 border-l-4 border-[var(--gold)] pl-6 py-2 font-normal">
+                        "Terinspirasi dari sosok Garuda Sempati yang melambangkan keteguhan, kewaspadaan, dan perlindungan rekam jejak organisasi."
+                    </blockquote>
+                    <button onclick="openModal('assets/filosofi-logo.png')" class="text-[var(--navy-primary)] font-bold flex items-center gap-2 hover:underline">
+                        Lihat Infografis Asli <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <h4 class="text-2xl font-bold border-b border-slate-100 pb-4">Filosofi Bentuk</h4>
+                    <div class="space-y-6">
+                        <div class="flex gap-6 items-start p-4 hover:bg-slate-50 rounded-2xl transition-all cursor-default">
+                            <img src="assets/kepala.png" class="w-16 h-16 object-contain" alt="Kepala">
+                            <div>
+                                <h5 class="font-bold text-lg mb-1">Kepala Garuda</h5>
+                                <p class="text-slate-600 font-normal">Keteguhan dan kewaspadaan dalam menjaga kerahasiaan arsip.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 items-start p-4 hover:bg-slate-50 rounded-2xl transition-all cursor-default">
+                            <img src="assets/sayap.png" class="w-16 h-16 object-contain" alt="Sayap">
+                            <div>
+                                <h5 class="font-bold text-lg mb-1">Sayap Dinamis</h5>
+                                <p class="text-slate-600 font-normal">Pergerakan arsip dari fase aktif ke inaktif secara berkelanjutan.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 items-start p-4 hover:bg-slate-50 rounded-2xl transition-all cursor-default">
+                            <img src="assets/hurufS.png" class="w-16 h-16 object-contain" alt="S">
+                            <div>
+                                <h5 class="font-bold text-lg mb-1">Huruf S</h5>
+                                <p class="text-slate-600 font-medium">Sistem Terintegrasi</p>
+                                <p class="text-sm text-slate-500 font-normal">Mulai dari penciptaan hingga penyimpanan akhir.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-8">
+                    <h4 class="text-2xl font-bold border-b border-slate-100 pb-4">Filosofi Warna</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-6 rounded-2xl border border-slate-100 bg-[#04396C] text-white">
+                            <div class="w-8 h-8 rounded-full bg-white/20 mb-4"></div>
+                            <h6 class="font-bold">Biru Navy</h6>
+                            <p class="text-xs opacity-80 mt-2 font-normal">Profesionalisme & Kepercayaan</p>
+                        </div>
+                        <div class="p-6 rounded-2xl border border-slate-100 bg-[#0EA5E9] text-white">
+                            <div class="w-8 h-8 rounded-full bg-white/20 mb-4"></div>
+                            <h6 class="font-bold">Biru Muda</h6>
+                            <p class="text-xs opacity-80 mt-2 font-normal">Inovasi Digital</p>
+                        </div>
+                        <div class="p-6 rounded-2xl border border-slate-100 bg-[#D9A738] text-white">
+                            <div class="w-8 h-8 rounded-full bg-white/20 mb-4"></div>
+                            <h6 class="font-bold">Emas</h6>
+                            <p class="text-xs opacity-80 mt-2 font-normal">Nilai & Warisan</p>
+                        </div>
+                        <div class="p-6 rounded-2xl border border-slate-100 bg-white shadow-sm">
+                            <div class="w-8 h-8 rounded-full border border-slate-200 mb-4"></div>
+                            <h6 class="font-bold">Putih</h6>
+                            <p class="text-xs text-slate-500 mt-2 font-normal">Transparansi & Ketelitian</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manfaat Bento -->
+    <section id="manfaat" class="slide-section py-24">
+        <div class="container mx-auto px-6">
+            <h2 class="text-center text-4xl lg:text-5xl font-extrabold mb-16 tracking-tight text-[var(--navy-primary)] font-heading">
+                Manfaat <span class="text-[var(--gold)]">Strategis</span>
+            </h2>
+            <div class="grid lg:grid-cols-4 lg:grid-rows-2 gap-4 h-full lg:h-[600px]">
+                <div class="bento-card lg:col-span-2 lg:row-span-2 p-10 flex flex-col justify-end bg-gradient-to-br from-white to-blue-50 group">
+                    <div class="w-16 h-16 bg-[var(--navy-primary)] text-white rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">Otomatisasi JRA</h3>
+                    <p class="text-slate-600 text-lg leading-relaxed font-normal">Penentuan kode klasifikasi, masa retensi aktif, inaktif, dan nasib akhir arsip secara presisi sesuai regulasi organisasi.</p>
+                </div>
+                <div class="bento-card lg:col-span-2 p-8 flex items-center gap-6">
+                    <div class="w-12 h-12 bg-amber-100 text-[var(--gold)] rounded-xl flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-2">Monitoring Retensi Aman</h4>
+                        <p class="text-slate-500 font-normal">Pemantauan otomatis jatuh tempo arsip tanpa risiko kehilangan data penting.</p>
+                    </div>
+                </div>
+                <div class="bento-card p-8 flex flex-col justify-between">
+                    <h4 class="font-bold text-xl">Audit Trail</h4>
+                    <p class="text-sm text-slate-500 font-normal">Log aktivitas real-time untuk akuntabilitas tinggi.</p>
+                </div>
+                <div class="bento-card p-8 flex flex-col justify-between bg-[var(--blue-accent)] text-white border-none">
+                    <h4 class="font-bold text-xl">Multi-Role</h4>
+                    <p class="text-sm opacity-90 font-normal">Hak akses terproteksi: Admin, Arsiparis, & Verifikator.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Showcase -->
+    <section id="menu" class="slide-section bg-slate-900 py-24">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold text-white mb-4">Eksplorasi 10 Menu Utama</h2>
+                <p class="text-slate-400 font-normal">Antarmuka profesional yang dirancang untuk produktivitas kearsipan.</p>
+            </div>
+
+            <!-- Scrollable Tab Nav -->
+            <div class="flex overflow-x-auto gap-4 pb-8 no-scrollbar scroll-px-6">
+                <button onclick="showMenu(1)" class="menu-tab px-6 py-3 rounded-full text-sm font-semibold bg-white text-slate-900 shrink-0 transition-all active">01. Login</button>
+                <button onclick="showMenu(2)" class="menu-tab px-6 py-3 rounded-full text-sm font-semibold bg-slate-800 text-slate-400 shrink-0 transition-all">02. Dashboard</button>
+                <button onclick="showMenu(3)" class="menu-tab px-6 py-3 rounded-full text-sm font-semibold bg-slate-800 text-slate-400 shrink-0 transition-all">03. Data Arsip</button>
+                <button onclick="showMenu(4)" class="menu-tab px-6 py-3 rounded-full text-sm font-semibold bg-slate-800 text-slate-400 shrink-0 transition-all">04. Master JRA</button>
+                <button onclick="showMenu(5)" class="menu-tab px-6 py-3 rounded-full text-sm font-semibold bg-slate-800 text-slate-400 shrink-0 transition-all">05. Monitoring</button>
+                <button onclick="showMenu(6)" class="menu-tab px-6 py-3 rounded-full text-sm font-semibold bg-slate-800 text-slate-400 shrink-0 transition-all">06. Verifikasi</button>
+                <button onclick="showMenu(7)" class="menu-tab px-6 py-3 rounded-full text-sm font-semibold bg-slate-800 text-slate-400 shrink-0 transition-all">07. Laporan</button>
+                <button onclick="showMenu(8)" class="menu-tab px-6 py-3 rounded-full text-sm font-semibold bg-slate-800 text-slate-400 shrink-0 transition-all">08. Riwayat</button>
+                <button onclick="showMenu(9)" class="menu-tab px-6 py-3 rounded-full text-sm font-semibold bg-slate-800 text-slate-400 shrink-0 transition-all">09. Pengguna</button>
+                <button onclick="showMenu(10)" class="menu-tab px-6 py-3 rounded-full text-sm font-semibold bg-slate-800 text-slate-400 shrink-0 transition-all">10. Pengaturan</button>
+            </div>
+
+            <!-- Content Area -->
+            <div id="menuContent" class="grid lg:grid-cols-5 gap-12 items-center bg-slate-800/50 p-8 lg:p-12 rounded-[40px] border border-slate-700">
+                <div class="lg:col-span-3">
+                    <div class="mockup-frame group cursor-pointer" onclick="openLightbox()">
+                        <img id="menuImg" src="assets/01-login.png" alt="Menu View" class="w-full rounded-md shadow-inner transition-transform group-hover:scale-[1.01]" onerror="this.src='https://placehold.co/1200x800/04396c/ffffff?text=Screenshot+Belum+Tersedia'">
+                    </div>
+                </div>
+                <div class="lg:col-span-2 space-y-8">
+                    <div class="space-y-4">
+                        <span id="menuNum" class="text-[var(--gold)] font-extrabold text-6xl opacity-20 block font-heading">01</span>
+                        <h3 id="menuTitle" class="text-3xl font-bold text-white uppercase tracking-tight">Halaman Login</h3>
+                        <p id="menuDesc" class="text-slate-400 leading-relaxed font-normal">Autentikasi menggunakan ID unik buatan Admin, proteksi batas percobaan login, serta fitur ubah dan lupa kata sandi.</p>
+                    </div>
+                    <ul id="menuPoints" class="space-y-3 text-slate-300 font-normal">
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[var(--blue-accent)] rounded-full"></span> ID Unik Terproteksi</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[var(--blue-accent)] rounded-full"></span> Keamanan Audit Trail</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-slate-100 py-12">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-4">
+                <img src="assets/logo-transparant.png" class="w-12 h-12 object-contain bg-transparent" alt="Footer Logo">
+                <div>
+                    <p class="font-extrabold text-xl leading-none font-heading text-[var(--navy-primary)]">SEMPATI</p>
+                    <p class="text-xs text-slate-500 mt-1 uppercase tracking-tight font-normal">Sistem Elektronik Manajemen Pengelolaan Arsip Terintegrasi</p>
+                </div>
+            </div>
+            <div class="mt-8 md:mt-0 text-slate-500 font-normal max-w-[480px] text-right md:text-right leading-relaxed">
+                <div class="font-semibold text-[var(--navy-primary)] mb-1 uppercase tracking-tighter text-xs">Catatan Status</div>
+                <div class="text-sm leading-7">SEMPATI merupakan sistem yang dikembangkan secara independen dan saat ini belum terikat kerja sama maupun afiliasi resmi dengan instansi pemerintah atau perusahaan mana pun. Sistem telah siap diuji coba dan diadaptasi sesuai kebutuhan tata kelola kearsipan organisasi.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center hidden p-4">
+        <button onclick="closeModal()" class="absolute top-8 right-8 text-white p-4 hover:bg-white/10 rounded-full" aria-label="Tutup Modal">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <img id="lightboxImg" src="" class="max-w-full max-h-full rounded-lg shadow-2xl" alt="Perbesaran Gambar">
+        <div class="absolute bottom-10 flex gap-4">
+            <button onclick="prevMenu()" class="bg-white/10 text-white p-4 rounded-full hover:bg-white/20" aria-label="Gambar Sebelumnya"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></button>
+            <button onclick="nextMenu()" class="bg-white/10 text-white p-4 rounded-full hover:bg-white/20" aria-label="Gambar Berikutnya"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></button>
+        </div>
+    </div>
+
+    <script>
+        const menuData = [
+            { num: "01", title: "Halaman Login", desc: "Autentikasi menggunakan ID unik buatan Admin, proteksi batas percobaan login, serta fitur ubah dan lupa kata sandi.", img: "assets/01-login.png", points: ["ID Unik Terproteksi", "Keamanan Audit Trail"] },
+            { num: "02", title: "Dashboard", desc: "Ringkasan eksekutif visualisasi jumlah arsip aktif, inaktif, arsip mendekati masa retensi, serta statistik aktivitas terkini.", img: "assets/02-dashboard.png", points: ["Statistik Real-time", "Visualisasi Progres"] },
+            { num: "03", title: "Data Arsip", desc: "Pencatatan metadata, pencocokan otomatis JRA, pencarian cepat, serta unggah & pratinjau PDF cloud.", img: "assets/03-data-arsip.png", points: ["Auto JRA Matching", "PDF Viewer Integrated"] },
+            { num: "04", title: "Master JRA", desc: "Pengelolaan versi JRA (Draft & Active), impor Excel, serta validasi penghapusan versi yang aman.", img: "assets/04-master-jra.png", points: ["Version Management", "Excel Import/Export"] },
+            { num: "05", title: "Monitoring Retensi", desc: "Pemantauan otomatis masa retensi (Aktif, Inaktif, Usul Musnah, Permanen) berdasarkan tanggal penciptaan.", img: "assets/05-monitoring-retensi.png", points: ["Status Lifecycle Otomatis", "Alert Masa Retensi"] },
+            { num: "06", title: "Verifikasi Arsip", desc: "Pemeriksaan kelengkapan metadata, berkas, dan kesesuaian klasifikasi oleh Verifikator.", img: "assets/06-verifikasi-arsip.png", points: ["Workflow Persetujuan", "Validasi Lintas Unit"] },
+            { num: "07", title: "Laporan", desc: "Pembuatan laporan rekapitulasi kearsipan terstruktur berdasarkan periode, status, dan unit kerja.", img: "assets/07-laporan.png", points: ["Export CSV/Excel", "Filter Dinamis"] },
+            { num: "08", title: "Riwayat Aktivitas", desc: "Audit trail seluruh tindakan pengguna mulai dari login hingga verifikasi untuk pengawasan internal.", img: "assets/08-riwayat-aktivitas.png", points: ["Timeline Kronologis", "Forensik Aktivitas"] },
+            { num: "09", title: "Manajemen Pengguna", desc: "Pengelolaan akun pegawai, penetapan peran/unit, status aktif, serta reset kata sandi.", img: "assets/09-manajemen-pengguna.png", points: ["Role Based Access Control", "Unit Mapping"] },
+            { num: "10", title: "Pengaturan", desc: "Konfigurasi parameter sistem, periode pengelolaan, dan pengaturan keamanan akun pribadi.", img: "assets/10-pengaturan.png", points: ["Profil Keamanan", "Sistem Konfigurasi"] }
+        ];
+
+        let currentMenuIdx = 0;
+
+        function showMenu(num) {
+            currentMenuIdx = num - 1;
+            const item = menuData[currentMenuIdx];
+            document.getElementById('menuNum').textContent = item.num;
+            document.getElementById('menuTitle').textContent = item.title;
+            document.getElementById('menuDesc').textContent = item.desc;
+            document.getElementById('menuImg').src = item.img;
+
+            const pointsEl = document.getElementById('menuPoints');
+            pointsEl.innerHTML = item.points.map(p => `<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[var(--blue-accent)] rounded-full"></span> ${p}</li>`).join('');
+
+            document.querySelectorAll('.menu-tab').forEach((t, i) => {
+                if (i === currentMenuIdx) {
+                    t.classList.add('bg-white', 'text-slate-900');
+                    t.classList.remove('bg-slate-800', 'text-slate-400');
+                } else {
+                    t.classList.remove('bg-white', 'text-slate-900');
+                    t.classList.add('bg-slate-800', 'text-slate-400');
+                }
+            });
+        }
+
+        function openModal(src) {
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lightboxImg').src = src || document.getElementById('menuImg').src;
+            lb.classList.remove('hidden');
+        }
+
+        function openLightbox() { openModal(); }
+        function closeModal() { document.getElementById('lightbox').classList.add('hidden'); }
+
+        function nextMenu() { currentMenuIdx = (currentMenuIdx + 1) % 10; showMenu(currentMenuIdx + 1); document.getElementById('lightboxImg').src = menuData[currentMenuIdx].img; }
+        function prevMenu() { currentMenuIdx = (currentMenuIdx - 1 + 10) % 10; showMenu(currentMenuIdx + 1); document.getElementById('lightboxImg').src = menuData[currentMenuIdx].img; }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowRight') nextMenu();
+            if (e.key === 'ArrowLeft') prevMenu();
+        });
+    </script>
+</body>
+</html>
